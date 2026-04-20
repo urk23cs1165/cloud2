@@ -1,0 +1,38 @@
+PART 1: Enable Private Google Access (VERY IMPORTANT)
+Go to VPC Network → VPC networks
+Click your VPC → click the subnet (example: subnet-us)
+Click Edit
+Find:
+✅ Private Google Access → ON
+Click Save
+
+✔️ This allows VM (without internet IP) to access Google services
+
+🔹 PART 2: Create VM WITHOUT External IP
+Go to Compute Engine → VM instances
+Click Create Instance
+Fill these EXACT values:
+🔸 Basic
+Name: vm-private
+Region: (same as subnet, e.g., us-central1)
+Zone: auto or default
+🔸 Networking (VERY IMPORTANT SECTION)
+
+Expand Networking
+
+Network: your VPC (e.g., custom-vpc)
+Subnet: subnet-us
+External IPv4 address: ❗ None
+
+👉 This is the key step (many students miss this)
+
+🔸 बाकी leave default
+
+Click Create
+
+✅ PART 3: Verify (Optional but good for marks)
+After VM starts → click SSH
+Try accessing Google service:
+curl https://storage.googleapis.com
+
+✔️ If it works → Private Google Access is working
